@@ -194,14 +194,15 @@ a { color: inherit; text-decoration: none; }
 .work-inner {
   max-width: 1000px;
   padding: 120px 24px 70px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* неполный ряд встаёт по центру */
   align-content: center;
   gap: 24px;
 }
 
 .work .section-label {
-  grid-column: 1 / -1;
+  flex: 0 0 100%;
   margin-bottom: 8px;
 }
 
@@ -210,8 +211,10 @@ a { color: inherit; text-decoration: none; }
   flex-direction: column;
   justify-content: space-between;
   gap: 28px;
-  aspect-ratio: 1 / 1;
+  flex: 1 1 240px; /* карточки сами делят ширину ряда */
+  max-width: 464px;
   min-width: 0;
+  min-height: 300px;
   padding: 30px;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -589,17 +592,18 @@ html.invert main {
 
   .work-inner {
     padding: 100px 24px 44px;
-    grid-template-columns: 1fr;
-    align-content: center;
     gap: 14px;
   }
 
   .project {
-    aspect-ratio: auto;
-    min-height: 220px;
+    flex-basis: 100%;
+    max-width: none;
+    min-height: 160px;
     padding: 24px;
     gap: 20px;
   }
+
+  .project p { display: none; } /* иначе три карточки не влезают в экран */
 
   .contact-inner { padding: 110px 0 56px; }
 
@@ -667,8 +671,11 @@ html.invert main {
     padding-bottom: 28px;
   }
 
-  .project { min-height: 180px; }
-  .project p { display: none; }
+  .project {
+    min-height: 0;
+    padding: 16px 20px;
+    gap: 8px;
+  }
 
   .contact-inner { padding-top: 80px; padding-bottom: 80px; }
   .contact .section-label { margin-bottom: 28px; }
@@ -682,9 +689,8 @@ html.invert main {
   }
 
   .project {
-    min-height: 145px;
-    padding: 18px;
-    gap: 12px;
+    padding: 12px 18px;
+    gap: 4px;
   }
 
   .project p { display: none; }
